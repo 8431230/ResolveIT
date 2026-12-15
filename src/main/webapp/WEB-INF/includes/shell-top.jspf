@@ -1,0 +1,159 @@
+<%@ page import="com.resolveit.util.ValidationUtil" %>
+<%
+    String ctx = request.getContextPath();
+    String shellUserName = (String) session.getAttribute("full_name");
+    if (shellUserName == null || shellUserName.isBlank()) {
+        shellUserName = "User";
+    }
+    String shellUserRole = (String) session.getAttribute("role");
+    if (shellUserRole == null || shellUserRole.isBlank()) {
+        shellUserRole = "USER";
+    }
+    boolean isAdminUser = "ADMIN".equalsIgnoreCase(shellUserRole);
+
+    String[] nameParts = shellUserName.trim().split("\\s+");
+    String initials = nameParts[0].substring(0, 1);
+    if (nameParts.length > 1) {
+        initials += nameParts[nameParts.length - 1].substring(0, 1);
+    }
+%>
+<div class="app-shell">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <aside id="appSidebar" class="sidebar" aria-label="Primary Navigation">
+        <div class="sidebar-header">
+            <a href="<%= isAdminUser ? ctx + "/admin" : ctx + "/dashboard" %>" class="brand-logo" style="font-size:21px;">
+                <span class="brand-mark" style="width:34px; height:34px;" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </span>
+                <span>Resolve<span class="accent">IT</span></span>
+            </a>
+        </div>
+
+        <nav class="sidebar-nav">
+            <% if (isAdminUser) { %>
+                <div class="nav-section-label">Admin Portal</div>
+                <a href="<%= ctx %>/admin" class="nav-link <%= "admin".equals(activeNav) ? "active" : "" %>">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="9" rx="1"/>
+                        <rect x="14" y="3" width="7" height="5" rx="1"/>
+                        <rect x="14" y="12" width="7" height="9" rx="1"/>
+                        <rect x="3" y="16" width="7" height="5" rx="1"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="<%= ctx %>/admin/tickets" class="nav-link <%= "admin-tickets".equals(activeNav) ? "active" : "" %>">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="8" y1="13" x2="16" y2="13"/>
+                        <line x1="8" y1="17" x2="13" y2="17"/>
+                    </svg>
+                    <span>Manage All Tickets</span>
+                </a>
+
+                <a href="<%= ctx %>/admin/tickets?status=Pending" class="nav-link <%= "admin-resolve".equals(activeNav) ? "active" : "" %>">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20h9"/>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                    </svg>
+                    <span>Ticket Resolution</span>
+                </a>
+
+                <a href="<%= ctx %>/admin/users" class="nav-link <%= "admin-users".equals(activeNav) ? "active" : "" %>">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    <span>Users</span>
+                </a>
+
+                <div class="nav-section-label" style="margin-top:12px;">Account</div>
+
+                <a href="<%= ctx %>/profile" class="nav-link <%= "profile".equals(activeNav) ? "active" : "" %>">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    <span>Profile</span>
+                </a>
+            <% } else { %>
+                <div class="nav-section-label">Workspace</div>
+
+                <a href="<%= ctx %>/dashboard" class="nav-link <%= "dashboard".equals(activeNav) ? "active" : "" %>">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    <span>My Dashboard</span>
+                </a>
+
+                <a href="<%= ctx %>/complaint" class="nav-link <%= "complaint".equals(activeNav) ? "active" : "" %>">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="16"/>
+                        <line x1="8" y1="12" x2="16" y2="12"/>
+                    </svg>
+                    <span>Submit Complaint</span>
+                </a>
+
+                <div class="nav-section-label" style="margin-top:12px;">Account</div>
+
+                <a href="<%= ctx %>/profile" class="nav-link <%= "profile".equals(activeNav) ? "active" : "" %>">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    <span>Profile &amp; Security</span>
+                </a>
+            <% } %>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="<%= ctx %>/logout" class="nav-link logout-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" id="menuToggle" class="menu-toggle" aria-label="Toggle navigation menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+                <span class="topbar-title"><%= ValidationUtil.escapeHtml(topbarTitle) %></span>
+            </div>
+
+            <div class="topbar-right">
+                <% if (isAdminUser) { %>
+                    <a href="<%= ctx %>/admin/tickets" class="btn btn-primary btn-sm">Manage All Tickets</a>
+                <% } else { %>
+                    <a href="<%= ctx %>/complaint" class="btn btn-primary btn-sm">+ New Ticket</a>
+                <% } %>
+                <a href="<%= ctx %>/profile" class="user-pill" title="Manage Profile">
+                    <span class="user-avatar"><%= ValidationUtil.escapeHtml(initials) %></span>
+                    <span class="user-meta">
+                        <span class="user-name-text"><%= ValidationUtil.escapeHtml(shellUserName) %></span>
+                        <span class="role-chip"><%= ValidationUtil.escapeHtml(shellUserRole) %></span>
+                    </span>
+                </a>
+            </div>
+        </header>
+
+        <main class="page-content">

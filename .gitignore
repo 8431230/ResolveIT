@@ -1,0 +1,15 @@
+target/
+*.war
+*.log
+.idea/
+*.iml
+.vscode/
+classpath.txt
+src/main/resources/db.properties
+
+# Local secrets and environment files
+.env
+.env.*
+*.env
+.resolveit/
+secrets/

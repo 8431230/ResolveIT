@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResolveIT | Create Your Account</title>
+    <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<div class="auth-layout">
+
+    <section class="auth-brand">
+        <div class="brand-logo">
+            <span class="brand-mark" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+            </span>
+            <span>Resolve<span class="accent">IT</span></span>
+        </div>
+
+        <div class="brand-hero">
+            <span class="brand-badge">IT Support &amp; Complaint Management</span>
+            <h1>Smarter Support.<br>Faster Solutions.</h1>
+            <p>
+                Raise IT support tickets in seconds, monitor live resolution progress,
+                and collaborate seamlessly with your support team from one unified portal.
+            </p>
+
+            <div class="feature-list">
+                <div class="feature-item">
+                    <span class="feature-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="16" rx="2"/>
+                            <path d="M7 8h10M7 12h6"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <strong>Structured Ticket Submission</strong>
+                        <span>Categorize hardware, software, network, or account issues with priority levels.</span>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <span class="feature-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 20V10M18 20V4M6 20v-4"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <strong>Real-Time Status Tracking</strong>
+                        <span>Follow every request from Pending to In Progress and Resolved in your dashboard.</span>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <span class="feature-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <strong>Role-Based Security</strong>
+                        <span>Protected sessions and BCrypt password hashing keep every account secure.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="brand-footer">
+            ResolveIT Service Desk &bull; Built for Reliable IT Operations
+        </div>
+    </section>
+
+    <main class="auth-panel">
+        <div class="auth-card">
+            <div class="auth-card-header">
+                <h2>Create your account</h2>
+                <p>Register to submit and track IT support tickets.</p>
+            </div>
+
+            <div id="registerAlert" class="alert alert-error alert-hidden" role="alert"></div>
+
+            <form id="registerForm" action="register" method="post">
+                <div class="form-group">
+                    <label class="form-label" for="fullName">Full Name</label>
+                    <input class="form-control" type="text" id="fullName" name="full_name"
+                           placeholder="e.g. Aarav Sharma" minlength="2" maxlength="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="regEmail">Email Address</label>
+                    <input class="form-control" type="email" id="regEmail" name="email"
+                           placeholder="you@example.com" maxlength="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="regPassword">Password</label>
+                    <div class="password-wrap">
+                        <input class="form-control" type="password" id="regPassword" name="password"
+                               placeholder="Minimum 6 characters" minlength="6" maxlength="72" required>
+                        <button type="button" class="password-toggle" data-toggle-password="regPassword"
+                                aria-label="Show password">Show</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="confirmPassword">Confirm Password</label>
+                    <div class="password-wrap">
+                        <input class="form-control" type="password" id="confirmPassword" name="confirm_password"
+                               placeholder="Re-enter your password" minlength="6" maxlength="72" required>
+                        <button type="button" class="password-toggle" data-toggle-password="confirmPassword"
+                                aria-label="Show password">Show</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+            </form>
+
+            <div class="auth-switch">
+                Already have an account? <a href="login.html">Sign in here</a>
+            </div>
+        </div>
+    </main>
+
+</div>
+
+<script src="assets/js/app.js"></script>
+<script>
+    (function () {
+        const params = new URLSearchParams(window.location.search);
+        const alertEl = document.getElementById("registerAlert");
+        const error = params.get("error");
+
+        const messages = {
+            name: "Please enter a valid full name (2 to 100 characters).",
+            email: "Please enter a valid email address.",
+            password: "Password must be between 6 and 72 characters.",
+            mismatch: "Passwords do not match. Please check and try again.",
+            exists: "An account with this email already exists. Please sign in instead.",
+            server: "Unable to complete registration right now. Please try again."
+        };
+
+        if (error && messages[error]) {
+            alertEl.textContent = messages[error];
+            alertEl.classList.remove("alert-hidden");
+        }
+
+        const form = document.getElementById("registerForm");
+        form.addEventListener("submit", (e) => {
+            const pwd = document.getElementById("regPassword").value;
+            const confirm = document.getElementById("confirmPassword").value;
+            if (pwd !== confirm) {
+                e.preventDefault();
+                alertEl.textContent = messages.mismatch;
+                alertEl.classList.remove("alert-hidden");
+            }
+        });
+    })();
+</script>
+</body>
+</html>

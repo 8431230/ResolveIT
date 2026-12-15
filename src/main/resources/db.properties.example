@@ -1,0 +1,10 @@
+# Example database configuration for ResolveIT
+# Copy this file to one of the supported runtime locations and set your real password:
+#   1. Tomcat conf:  <TOMCAT_HOME>/conf/resolveit-db.properties   (Recommended for deployment)
+#   2. User home:    <USER_HOME>/.resolveit/db.properties          (Recommended for CLI & local dev)
+#   3. Classpath:    src/main/resources/db.properties              (Ignored by git)
+# Or set environment variables: RESOLVEIT_DB_URL, RESOLVEIT_DB_USER, RESOLVEIT_DB_PASSWORD
+
+db.url=jdbc:mysql://localhost:3306/resolveit?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+db.user=resolveit_app
+db.password=CHANGE_ME

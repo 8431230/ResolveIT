@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResolveIT – IT Support &amp; Complaint Management System | Sign In</title>
+    <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<div class="auth-layout">
+
+    <section class="auth-brand">
+        <div class="brand-logo">
+            <span class="brand-mark" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+            </span>
+            <span>Resolve<span class="accent">IT</span></span>
+        </div>
+
+        <div class="brand-hero">
+            <span class="brand-badge">IT Support &amp; Complaint Management System</span>
+            <h1>ResolveIT – Smarter Support, Faster Solutions.</h1>
+            <p>
+                One unified portal for users and IT administrators. Sign in with your
+                registered email, password, and role to access your workspace.
+            </p>
+
+            <div class="feature-list">
+                <div class="feature-item">
+                    <span class="feature-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <strong>User Workspace</strong>
+                        <span>Submit complaints, track real-time ticket progress, and read admin resolution notes.</span>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <span class="feature-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <strong>Admin Resolution Console</strong>
+                        <span>Verify role permissions against MySQL, triage tickets, post responses, and resolve issues.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="brand-footer">
+            ResolveIT &ndash; IT Support &amp; Complaint Management System
+        </div>
+    </section>
+
+    <main class="auth-panel">
+        <div class="auth-card">
+            <div class="auth-card-header">
+                <h2>Sign in to ResolveIT</h2>
+                <p>ResolveIT &ndash; IT Support &amp; Complaint Management System</p>
+            </div>
+
+            <div id="loginSuccessAlert" class="alert alert-success alert-hidden" role="status"></div>
+            <div id="loginErrorAlert" class="alert alert-error alert-hidden" role="alert"></div>
+
+            <form id="commonLoginForm" action="login" method="post">
+                <div class="form-group">
+                    <label class="form-label" for="loginEmail">Email Address</label>
+                    <input class="form-control" type="email" id="loginEmail" name="email"
+                           placeholder="you@example.com" required autofocus>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="loginPassword">Password</label>
+                    <div class="password-wrap">
+                        <input class="form-control" type="password" id="loginPassword" name="password"
+                               placeholder="Enter your password" required>
+                        <button type="button" class="password-toggle" data-toggle-password="loginPassword"
+                                aria-label="Show password">Show</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="loginRole">Select Your Role</label>
+                    <select class="form-control" id="loginRole" name="role" required>
+                        <option value="USER">USER</option>
+                        <option value="ADMIN">ADMIN</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
+                    <label style="display:inline-flex; align-items:center; gap:8px; font-size:13px; color:#475569; cursor:pointer;">
+                        <input type="checkbox" id="rememberMe" name="remember" value="1" style="width:15px; height:15px; accent-color:#2563eb;">
+                        Remember my email
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+            </form>
+
+            <div class="auth-switch">
+                New to ResolveIT? <a href="index.html">Register Now</a>
+            </div>
+        </div>
+    </main>
+
+</div>
+
+<script src="assets/js/app.js"></script>
+<script>
+    (function () {
+        const params = new URLSearchParams(window.location.search);
+        const errorEl = document.getElementById("loginErrorAlert");
+        const successEl = document.getElementById("loginSuccessAlert");
+
+        if (params.get("registered") === "1") {
+            successEl.textContent = "Account created successfully! Please sign in with your credentials.";
+            successEl.classList.remove("alert-hidden");
+        }
+
+        const err = params.get("error");
+        const messages = {
+            invalid: "Invalid email or password. Please try again.",
+            role_mismatch: "Your selected role does not match your registered account role.",
+            empty: "Please enter your email address, password, and select a role.",
+            auth: "Please sign in to access that page.",
+            server: "Unable to connect to the database. Please try again."
+        };
+        if (err && messages[err]) {
+            errorEl.textContent = messages[err];
+            errorEl.classList.remove("alert-hidden");
+        }
+
+        // Remember email & role preference safely in browser localStorage (never stores password)
+        const emailInput = document.getElementById("loginEmail");
+        const roleSelect = document.getElementById("loginRole");
+        const rememberCheck = document.getElementById("rememberMe");
+        const form = document.getElementById("commonLoginForm");
+
+        const savedEmail = localStorage.getItem("resolveit_remember_email");
+        const savedRole = localStorage.getItem("resolveit_remember_role");
+        if (savedEmail) {
+            emailInput.value = savedEmail;
+            rememberCheck.checked = true;
+            if (savedRole === "USER" || savedRole === "ADMIN") {
+                roleSelect.value = savedRole;
+            }
+        }
+
+        form.addEventListener("submit", () => {
+            if (rememberCheck.checked) {
+                localStorage.setItem("resolveit_remember_email", emailInput.value.trim());
+                localStorage.setItem("resolveit_remember_role", roleSelect.value);
+            } else {
+                localStorage.removeItem("resolveit_remember_email");
+                localStorage.removeItem("resolveit_remember_role");
+            }
+        });
+    })();
+</script>
+</body>
+</html>
